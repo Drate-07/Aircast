@@ -1,0 +1,14 @@
+# Versions must match the ones used to train notebooks/models/aircast_models.pkl
+scikit-learn==1.10.0
+pandas==3.1.2
+numpy==2.5.5
+joblib==1.6.0
+
+# App
+streamlit==1.68.0
+altair
+
+# Notebooks
+matplotlib==3.11.2
+seaborn==0.13.2
+xgboost==3.4.1
