@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.predict import load_model_bundle, predict_next_day_aqi  # noqa: E402
+from src.aircast.predict import load_model_bundle, predict_next_day_aqi  # noqa: E402
 
 DATA_PATH = ROOT / "data" / "raw" / "city_day.csv"
 
@@ -24,10 +24,10 @@ MODELS = {
     "Random Forest": "random_forest",
     "Linear Regression (with AQI history)": "historical_linear_regression",
 }
-# Test-set scores from notebooks/02_model_training.ipynb (split at 2019-05-27).
+# Tuned model scores on the shared 7,977-row test subset (split at 2019-05-27).
 MODEL_SCORES = {
-    "random_forest": {"MAE": 19.89, "RMSE": 42.28, "R2": 0.835},
-    "historical_linear_regression": {"MAE": 21.82, "RMSE": 39.84, "R2": 0.853},
+    "random_forest": {"MAE": 19.21, "RMSE": 40.37, "R2": 0.846},
+    "historical_linear_regression": {"MAE": 21.24, "RMSE": 38.83, "R2": 0.857},
 }
 PERSISTENCE_MAE = 21.89
 
@@ -143,7 +143,7 @@ try:
     bundle = get_bundle()
 except (FileNotFoundError, ValueError) as error:
     st.error(f"Couldn't load the model bundle: {error}")
-    st.info("Run notebooks/02_model_training.ipynb to create notebooks/models/aircast_models.pkl.")
+    st.info("Run notebooks/02_model_training.ipynb to create models/aircast_models.pkl.")
     st.stop()
 
 if not DATA_PATH.is_file():

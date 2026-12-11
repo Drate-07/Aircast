@@ -7,18 +7,18 @@ import joblib
 import pandas as pd
 
 
-DEFAULT_MODEL_BUNDLE = (
-    Path(__file__).resolve().parent.parent
-    / "notebooks"
-    / "models"
-    / "aircast_models.pkl"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_MODEL_BUNDLE = PROJECT_ROOT / "models" / "aircast_models.pkl"
+LEGACY_MODEL_BUNDLE = (
+    PROJECT_ROOT / "notebooks" / "models" / "aircast_models.pkl"
 )
-HISTORICAL_FEATURES = ("AQI_Lag_1", "AQI_Rolling_3", "AQI_Rolling_7")
 
 
 def load_model_bundle(model_path: str | Path | None = None) -> dict[str, Any]:
     """Load the trained pipelines and feature definitions saved by the notebook."""
     path = Path(model_path) if model_path is not None else DEFAULT_MODEL_BUNDLE
+    if model_path is None and not path.is_file() and LEGACY_MODEL_BUNDLE.is_file():
+        path = LEGACY_MODEL_BUNDLE
     if not path.is_file():
         raise FileNotFoundError(
             f"AirCast model bundle not found at {path}. "
